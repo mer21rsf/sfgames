@@ -1,0 +1,2 @@
+<?php http_response_code(403); exit; ?>
+[{"u":"admin","name":"Site Admin","role":"admin","h":"$2y$10$X9NYzJTGQC7pePyLxreGVuo1D9cnWliGH8v.gVl7ec3aavCwmV4LS","active":true,"created":"2026-11-28T06:42:15Z"},{"u":"sarmi","created":"2026-11-28T06:47:08Z","rate":"","name":"Mark Sarmiento","role":"agent","phone":"non","email":"none@gmail.com","active":true,"h":"$2y$10$NRBySNYzCmE1vq2xkrnnw.kyl.IghlsOAi/eueafKFO4p2RlD6suu"}]

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101020">
+<meta name="description" content="Your pages, tools and worlds in one colorful orbit.">
+<title>J.A.R.V.I.S · Your launchpad</title>
+<link rel="stylesheet" href="data/jarvis-launcher/launcher.css?v=1">
+<script src="data/jarvis-launcher/launcher.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to launcher</a>
+<div class="scene-background" aria-hidden="true"><img class="scene-image" id="sceneA" alt=""><img class="scene-image" id="sceneB" alt=""></div>
+<div class="ambience" aria-hidden="true"><div class="nebula nebula-one"></div><div class="nebula nebula-two"></div><div class="nebula nebula-three"></div><div class="starfield"></div><div class="grain"></div></div>
+<div class="page-shell">
+<header class="topbar">
+ <a class="brand" href="./index.html" aria-label="J.A.R.V.I.S home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 35 12v16L20 37 5 28V12Z" stroke="currentColor" stroke-width="1.5"/><path d="m20 11 8 5v9l-8 5-8-5v-9Z" fill="currentColor"/><path d="M20 3v8m15 1-7 4M5 12l7 4M20 30v7m8-12 7 3M12 25l-7 3" stroke="currentColor"/></svg></span><span>J.A.R.V.I.S<small>YOUR PERSONAL LAUNCHPAD</small></span></a>
+ <div class="header-right"><div class="local-clock"><time id="clock">--:--</time><span id="date">Your local time</span></div><button class="icon-button" id="refresh" aria-label="Refresh available pages" title="Refresh pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.5-1L20 9M4 15l2.4 3A7 7 0 0 0 18 17"/></svg></button></div>
+</header>
+<main id="main">
+ <section class="intro" aria-labelledby="headline"><div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> YOUR DIGITAL UNIVERSE</div><h1 id="headline">Every page.<br><span>A new possibility.</span></h1><p>Your tools, projects and favorite worlds.<br class="mobile-break"> Choose one and make something happen.</p></section>
+ <div class="toolbar"><label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="Find a page…" aria-label="Search available pages" autocomplete="off"><kbd aria-hidden="true">/</kbd></label><div class="view-switch" role="group" aria-label="Launcher view"><button id="orbitView" class="active" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-30 12 12)"/><circle cx="12" cy="12" r="2"/></svg>Spiral</button><button id="gridView" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>All pages</button></div><span class="module-count" id="count">Scanning pages…</span></div>
+ <section id="orbitPanel" class="orbit-panel" aria-label="Spiral page selector">
+  <div class="orbit-stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Spiral page selector. Swipe or use Left and Right arrow keys. Enter opens selected page.">
+   <div class="orbital-rings" aria-hidden="true"><i></i><i></i><i></i><span class="orbital-spark"></span></div><div class="stage-glow" id="stageGlow" aria-hidden="true"></div><div id="cards" class="cards"></div>
+  </div>
+  <div class="selection-info"><div id="selectionCategory" class="eyebrow">YOUR NEXT DESTINATION</div><h2 id="selectionTitle">Discovering your pages</h2><p id="selectionFile">Connecting to your page directory…</p><div class="selection-actions"><a id="launch" class="launch disabled" aria-disabled="true">Launch page <span aria-hidden="true">↗</span></a><button class="favorite-button" id="favorite" disabled aria-label="Add selected page to favorites" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.6l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9Z"/></svg></button></div></div>
+  <div class="carousel-controls"><button class="arrow-button" id="previous" aria-label="Previous page">←</button><div class="position"><span id="position">00 / 00</span><div class="progress-track"><i id="progress"></i></div></div><button class="arrow-button" id="next" aria-label="Next page">→</button><button class="rotation-button" id="autoRotate" aria-pressed="true" title="Toggle automatic page rotation"><span id="rotationIcon" aria-hidden="true">Ⅱ</span><span id="rotationLabel">Auto rotate</span></button></div>
+  <p class="gesture-hint"><span class="desktop-hint">← → to explore</span><span class="touch-hint">Swipe to explore</span><span>·</span>Tap a cover to select · Center cover opens</p>
+ </section>
+ <section id="gridPanel" class="directory" aria-label="All available pages" hidden><div class="directory-heading"><h2>Find your next destination.</h2><label class="favorites-filter"><input id="favoritesOnly" type="checkbox"> Favorites only</label></div><div id="grid" class="page-grid"></div></section>
+ <section id="empty" class="empty" hidden aria-labelledby="emptyTitle"><div class="empty-icon" aria-hidden="true">✦</div><h2 id="emptyTitle">No pages yet</h2><p id="emptyMessage">Your HTML pages will appear here.</p><button id="clearSearch" hidden>Clear filters</button><details id="help"><summary>Connection details</summary><p id="diagnostics"></p><p>This launcher reads your existing <code>data/files.php</code>. Keep that endpoint and your other data files in place.</p></details></section>
+ <div class="connection-message" id="connectionMessage" role="status" hidden></div>
+ <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</main>
+<footer><div class="source-status"><span class="live-dot" id="sourceDot" aria-hidden="true"></span><span id="sourceLabel">Looking for your pages</span></div><button class="motion-button" id="motionToggle" aria-pressed="true"><span aria-hidden="true">✧</span><span id="motionLabel">Ambient motion on</span></button><span class="footer-note">A little space for everything you create.</span></footer>
+</div>
+<noscript><p class="noscript">Please enable JavaScript to discover and browse your HTML pages.</p></noscript>
+</body>
+</html>
