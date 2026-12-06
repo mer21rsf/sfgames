@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Card Hall">
+<meta name="theme-color" content="#6a4fd8">
+<title>Card Hall 🃏</title>
+<link rel="manifest" href="CardHall/manifest.webmanifest?v=20261206b">
+<link rel="apple-touch-icon" href="CardHall/assets/img/icon-180.png">
+<link rel="icon" type="image/png" href="CardHall/assets/img/icon-192.png">
+<link rel="stylesheet" href="CardHall/css/style.css?v=20261206b">
+</head>
+<body class="style-3d">
+<div id="app">
+
+  <!-- Splash / Tap to Start (needed so sound can play on iPhone/iPad) -->
+  <section id="scr-splash" class="screen active">
+    <div class="splash-cards" aria-hidden="true"><span>🂡</span><span>🃁</span><span>🂱</span><span>🃑</span></div>
+    <h1 class="logo">Card <b>Hall</b></h1>
+    <p class="sub" data-t="subtitle">Card games with friends!</p>
+    <button id="btn-start" class="primary big pulse"><span data-t="tapStart">Tap to Start</span></button>
+    <p class="version">version 20261206b</p>
+    <p class="games-line">Pusoy Dos · Tong-its · Crazy Eights · Go Fish · Pares Pares · Poker · Hearts · Solitaire</p>
+  </section>
+
+  <!-- Main menu -->
+  <section id="scr-menu" class="screen">
+    <button id="btn-profile" class="profile"></button>
+    <h1 class="logo small">Card <b>Hall</b></h1>
+    <div class="menu">
+      <button id="m-continue" class="mbtn c0" style="display:none"><span class="mi">▶️</span><span data-t="continueGame">Continue game</span></button>
+      <button id="m-cpu" class="mbtn c1"><span class="mi">🤖</span><span data-t="playCpu">Play vs Computer</span></button>
+      <button id="m-lan" class="mbtn c2"><span class="mi">📶</span><span data-t="lanPlay">Play with Friends (LAN)</span></button>
+      <button id="m-how" class="mbtn c3"><span class="mi">📖</span><span data-t="howTo">How to Play</span></button>
+      <button id="m-settings" class="mbtn c4"><span class="mi">⚙️</span><span data-t="settings">Settings</span></button>
+    </div>
+  </section>
+
+  <!-- Game picker -->
+  <section id="scr-pick" class="screen">
+    <header><button id="btn-pick-back" class="back">◀ <span data-t="back">Back</span></button><h2 data-t="chooseGame">Choose a game</h2></header>
+    <div id="game-grid" class="game-grid"></div>
+  </section>
+
+  <!-- Solo / pass-and-play setup -->
+  <section id="scr-setup" class="screen">
+    <header><button class="back" data-back="pick">◀ <span data-t="back">Back</span></button><h2 id="setup-title"></h2></header>
+    <div class="panel" id="setup-body"></div>
+    <button id="btn-setup-start" class="primary big"><span>▶ </span><span data-t="start">Start!</span></button>
+  </section>
+
+  <!-- LAN: host / join -->
+  <section id="scr-lan" class="screen">
+    <header><button class="back" data-back="menu">◀ <span data-t="back">Back</span></button><h2 data-t="lanPlay">Play with Friends</h2></header>
+    <div class="lan-grid">
+      <div class="panel">
+        <h3>👑 <span data-t="host">Host a game</span></h3>
+        <button id="btn-host" class="primary big"><span data-t="host">Host a game</span></button>
+      </div>
+      <div class="panel">
+        <h3>🔑 <span data-t="join">Join a game</span></h3>
+        <div class="row">
+          <input id="join-code" class="code-input" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" aria-label="Room code">
+          <button id="btn-join" class="primary" data-t="joinBtn">Join</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>📡 <span data-t="roomsHere">Rooms on this network</span> <button id="btn-refresh" class="ghost small">🔄</button></h3>
+        <div id="room-list" class="room-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lobby -->
+  <section id="scr-lobby" class="screen">
+    <header><button id="btn-lobby-leave" class="back">◀ <span data-t="leave">Leave</span></button><h2 id="lobby-game"></h2>
+      <span class="spacer"></span>
+      <button id="l-chat" class="icon social" aria-label="Chat">💬<span class="dot"></span></button>
+      <button id="l-voice" class="icon social" aria-label="Voice">🎧</button>
+      <button id="l-mic" class="icon social mic" aria-label="Microphone" style="display:none">🔇</button></header>
+    <div class="lobby-grid">
+      <div class="panel center">
+        <div class="muted" data-t="roomCode">Room code</div>
+        <div id="lobby-code" class="big-code">----</div>
+        <canvas id="lobby-qr" width="200" height="200" aria-label="QR code"></canvas>
+        <div class="muted small" data-t="scanJoin">Scan to join, or open:</div>
+        <div class="row"><code id="lobby-url"></code><button id="btn-copy" class="ghost small">📋</button></div>
+        <div id="lobby-tip" class="muted small"></div>
+      </div>
+      <div class="panel">
+        <h3><span data-t="players">Players</span> <span id="lobby-count" class="muted"></span></h3>
+        <div id="lobby-players" class="lobby-players"></div>
+        <div id="lobby-host"></div>
+        <button id="btn-lobby-start" class="primary big">▶ <span data-t="startGame">Start game</span></button>
+        <p id="lobby-wait" class="muted pulse-text" data-t="waitingHost">Waiting for the host to start…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section id="scr-game" class="screen">
+    <div id="table-col">
+      <div id="topbar">
+        <button id="g-menu" class="icon" aria-label="Menu">☰</button>
+        <div class="tcenter"><div id="g-title"></div><div id="g-msg"></div></div>
+        <button id="g-chat" class="icon social" aria-label="Chat">💬<span class="dot"></span></button>
+        <button id="g-voice" class="icon social" aria-label="Voice">🎧</button>
+        <button id="g-mic" class="icon social mic" aria-label="Microphone" style="display:none">🔇</button>
+        <button id="g-sound" class="icon wide-only" aria-label="Sound">🔊</button>
+        <button id="g-settings" class="icon wide-only" aria-label="Settings">⚙️</button>
+      </div>
+      <div id="table-area">
+        <div id="stage"></div>
+        <div id="overlay"></div>
+        <div id="banner"></div>
+      </div>
+    </div>
+    <!-- action panel: separate from the table so buttons never cover cards -->
+    <div id="actionbar">
+      <div id="me-badge"></div>
+      <div id="hand-info"></div>
+      <div id="g-buttons"></div>
+      <div id="g-tools">
+        <button id="g-hint" class="icon" aria-label="Hint">💡</button>
+        <button id="g-sort" class="icon" aria-label="Sort">↕️</button>
+        <button id="g-zoom" class="icon" aria-label="Zoom">🔍</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Chat (pop-up panel) -->
+<div id="chat-panel" class="side-panel hidden" role="dialog" aria-label="Chat">
+  <div class="panel-head"><b>💬 <span data-t="chat">Chat</span></b><button id="chat-close" class="icon" aria-label="Close">✕</button></div>
+  <div id="chat-list"></div>
+  <div id="chat-quick"></div>
+  <form id="chat-form" autocomplete="off"><input id="chat-input" type="text" maxlength="120" enterkeyhint="send"><button class="primary" aria-label="Send">➤</button></form>
+</div>
+<!-- Voice (pop-up panel) -->
+<div id="voice-panel" class="side-panel hidden" role="dialog" aria-label="Voice">
+  <div class="panel-head"><b>🎧 <span data-t="voice">Voice</span></b><button id="voice-close" class="icon" aria-label="Close">✕</button></div>
+  <div id="voice-list"></div>
+  <p id="voice-note" class="muted small"></p>
+  <button id="voice-mic" class="big">🔇</button>
+  <button id="voice-join" class="primary big">🎧</button>
+</div>
+<div id="chat-pop"></div>
+<div id="modal" class="hidden"><div id="modal-sheet" class="sheet"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:2em;font-size:20px">Please turn on JavaScript to play Card Hall.</p></noscript>
+<script type="module" src="CardHall/js/main.js?v=20261206b"></script>
+</body>
+</html>
