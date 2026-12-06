@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Battleship">
+<meta name="theme-color" content="#0b5394">
+<meta name="format-detection" content="telephone=no">
+<title>Battleship</title>
+<link rel="manifest" href="Battleship/manifest.webmanifest">
+<link rel="apple-touch-icon" href="Battleship/assets/img/icon-180.png">
+<link rel="icon" type="image/png" href="Battleship/assets/img/icon-192.png">
+<link rel="stylesheet" href="Battleship/css/style.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="ui">
+  <!-- Splash -->
+  <section id="splash" class="screen active">
+    <div class="logo">
+      <div class="logo-ship">🚢</div>
+      <h1 data-i18n="title">BATTLESHIP</h1>
+      <p class="sub" data-i18n="subtitle">Sea Battle for Little Captains</p>
+    </div>
+    <button class="btn big pulse" id="btnStart"><span class="ic">▶️</span><span data-i18n="tapToStart">Tap to Start</span></button>
+    <p class="warn hidden" id="threeWarn" data-i18n="threeMissing"></p>
+  </section>
+
+  <!-- Main menu -->
+  <section id="menu" class="screen">
+    <div class="logo small"><h1 data-i18n="title">BATTLESHIP</h1></div>
+    <div class="stack">
+      <button class="btn big c-blue" data-go="solo"><span class="ic">🤖</span><span data-i18n="playComputer"></span></button>
+      <button class="btn big c-green" data-go="lan"><span class="ic">📡</span><span data-i18n="lanPlay"></span></button>
+      <button class="btn c-yellow" data-go="practice"><span class="ic">🎓</span><span data-i18n="practice"></span></button>
+      <div class="row">
+        <button class="btn c-purple" data-go="howto"><span class="ic">❓</span><span data-i18n="howTo"></span></button>
+        <button class="btn c-gray" data-go="settings"><span class="ic">⚙️</span><span data-i18n="settings"></span></button>
+      </div>
+      <button class="btn c-orange hidden" id="btnRejoin"><span class="ic">🔁</span><span id="rejoinText"></span></button>
+    </div>
+  </section>
+
+  <!-- Captain setup -->
+  <section id="setup" class="screen">
+    <div class="card">
+      <label class="lbl" data-i18n="yourName"></label>
+      <div class="row">
+        <input id="nameInput" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false">
+        <button class="btn sq c-yellow" id="btnRollName" aria-label="New name">🎲</button>
+      </div>
+      <label class="lbl" data-i18n="avatar"></label>
+      <div class="pick" id="avatarPick"></div>
+      <label class="lbl" data-i18n="color"></label>
+      <div class="pick colors" id="colorPick"></div>
+      <div id="levelBox">
+        <label class="lbl" data-i18n="difficulty"></label>
+        <div class="seg" id="levelPick"></div>
+      </div>
+      <div class="row end">
+        <button class="btn c-gray" data-back><span class="ic">⬅️</span><span data-i18n="back"></span></button>
+        <button class="btn big c-green" id="btnSetupGo"><span class="ic">🚀</span><span data-i18n="start"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAN: host or join -->
+  <section id="lan" class="screen">
+    <div class="stack">
+      <button class="btn big c-blue" id="btnHost"><span class="ic">🏠</span><span data-i18n="host"></span></button>
+      <button class="btn big c-green" id="btnJoinScreen"><span class="ic">🔑</span><span data-i18n="join"></span></button>
+      <button class="btn c-gray" data-back><span class="ic">⬅️</span><span data-i18n="back"></span></button>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join" class="screen">
+    <div class="card">
+      <label class="lbl" data-i18n="enterCode"></label>
+      <div class="row">
+        <input id="codeInput" class="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+        <button class="btn c-green" id="btnJoin"><span class="ic">✅</span><span data-i18n="joinBtn"></span></button>
+      </div>
+      <div class="row between">
+        <label class="lbl" data-i18n="roomsHere"></label>
+        <button class="btn small c-gray" id="btnRefresh"><span class="ic">🔄</span><span data-i18n="refresh"></span></button>
+      </div>
+      <div id="roomList" class="list"></div>
+      <div class="row end"><button class="btn c-gray" data-back><span class="ic">⬅️</span><span data-i18n="back"></span></button></div>
+    </div>
+  </section>
+
+  <!-- Lobby -->
+  <section id="lobby" class="screen">
+    <div class="card lobby">
+      <div class="lobby-top">
+        <div>
+          <div class="lbl" data-i18n="roomCode"></div>
+          <div class="bigcode" id="lobbyCode">----</div>
+          <div class="url" id="lobbyUrl"></div>
+          <div class="tip hidden" id="lobbyTip" data-i18n="lanUrlLocal"></div>
+        </div>
+        <div class="qr"><canvas id="qrCanvas"></canvas><div class="tiny" data-i18n="scanToJoin"></div></div>
+      </div>
+      <div id="lobbyPlayers" class="players"></div>
+      <p class="waiting" data-i18n="waitingPlayer"></p>
+      <div class="row between">
+        <button class="btn c-gray" id="btnLeaveLobby"><span class="ic">🚪</span><span data-i18n="leave"></span></button>
+        <div class="row" id="addCompBox">
+          <select id="addCompLevel"></select>
+          <button class="btn c-blue" id="btnAddComp"><span class="ic">🤖</span><span data-i18n="addComputer"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-game HUD -->
+  <section id="game" class="screen hud">
+    <div class="hud-top">
+      <button class="btn sq c-white" id="btnPause" aria-label="Menu">☰</button>
+      <div class="chip me" id="chipMe"></div>
+      <div class="banner" id="banner"></div>
+      <div class="chip opp" id="chipOpp"></div>
+    </div>
+    <div class="hud-bottom">
+      <div id="dock" class="dock hidden">
+        <div class="dock-ships" id="dockShips"></div>
+        <div class="dock-actions">
+          <button class="btn c-yellow" id="btnRotate"><span class="ic">🔄</span><span data-i18n="rotate"></span></button>
+          <button class="btn c-purple" id="btnRandom"><span class="ic">🎲</span><span data-i18n="random"></span></button>
+          <button class="btn c-gray" id="btnClear"><span class="ic">🧹</span><span data-i18n="clear"></span></button>
+          <button class="btn big c-green" id="btnReady" disabled><span class="ic">✅</span><span data-i18n="ready"></span></button>
+        </div>
+      </div>
+      <div id="battle" class="battle hidden">
+        <canvas id="mini" width="120" height="120" title="View"></canvas>
+        <button class="btn c-white" id="btnView"><span class="ic">👀</span><span data-i18n="view"></span></button>
+        <button class="btn fire" id="btnFire" disabled><span class="ic">🚀</span><span data-i18n="fire"></span></button>
+      </div>
+    </div>
+    <div id="hint" class="hint hidden"><span class="parrot">🦜</span><span id="hintText"></span></div>
+  </section>
+
+  <!-- Overlays -->
+  <div id="toast" class="toast"></div>
+  <div id="netStatus" class="netstatus hidden"><span class="spin">⏳</span> <span data-i18n="reconnecting"></span></div>
+  <div id="msg" class="msg hidden"></div>
+
+  <div id="pause" class="modal hidden">
+    <div class="card stack">
+      <button class="btn big c-green" id="btnResume"><span class="ic">▶️</span><span data-i18n="resume"></span></button>
+      <button class="btn c-gray" id="btnPauseSettings"><span class="ic">⚙️</span><span data-i18n="settings"></span></button>
+      <button class="btn c-purple" id="btnPauseHow"><span class="ic">❓</span><span data-i18n="howTo"></span></button>
+      <button class="btn c-red" id="btnQuit"><span class="ic">🏠</span><span data-i18n="quit"></span></button>
+    </div>
+  </div>
+
+  <div id="results" class="modal hidden">
+    <div class="card results">
+      <div class="res-emoji" id="resEmoji">🏆</div>
+      <h2 id="resTitle"></h2>
+      <div class="stars" id="resStars"></div>
+      <div class="stats" id="resStats"></div>
+      <p class="waiting hidden" id="resWaiting"></p>
+      <div class="row center">
+        <button class="btn c-gray" id="btnResMenu"><span class="ic">🏠</span><span data-i18n="menu"></span></button>
+        <button class="btn big c-green" id="btnAgain"><span class="ic">🔁</span><span data-i18n="playAgain"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="howto" class="modal hidden">
+    <div class="card howto">
+      <div class="how-art" id="howArt"></div>
+      <p class="how-text" id="howText"></p>
+      <div class="dots" id="howDots"></div>
+      <div class="row center"><button class="btn big c-green" id="btnHowNext"></button></div>
+    </div>
+  </div>
+
+  <div id="settings" class="modal hidden">
+    <div class="card settings">
+      <h2><span class="ic">⚙️</span> <span data-i18n="settings"></span></h2>
+      <label class="lbl" data-i18n="style"></label>
+      <div class="styles" id="stylePick"></div>
+      <label class="lbl" data-i18n="quality"></label>
+      <div class="seg" id="qualityPick"></div>
+      <div class="grid2">
+        <div><label class="lbl">🔊 <span data-i18n="sound"></span></label><input type="range" id="sfxVol" min="0" max="1" step="0.05"></div>
+        <div><label class="lbl">🎵 <span data-i18n="music"></span></label><input type="range" id="musicVol" min="0" max="1" step="0.05"></div>
+      </div>
+      <div class="grid2">
+        <div><label class="lbl">🌐 <span data-i18n="language"></span></label><select id="langPick"></select></div>
+        <div><label class="lbl">✋ <span data-i18n="hand"></span></label><div class="seg" id="handPick"></div></div>
+      </div>
+      <details class="parents">
+        <summary>👪 <span data-i18n="parents"></span></summary>
+        <label class="lbl">⏰ <span data-i18n="breakReminder"></span></label>
+        <select id="breakPick"></select>
+        <label class="lbl" data-i18n="serverAddr"></label>
+        <input id="serverInput" placeholder="192.168.1.20" autocomplete="off" spellcheck="false">
+        <div class="tiny" data-i18n="serverHint"></div>
+      </details>
+      <div class="row end"><button class="btn big c-green" id="btnSettingsDone"><span class="ic">✅</span><span data-i18n="done"></span></button></div>
+    </div>
+  </div>
+
+  <div id="confirm" class="modal hidden">
+    <div class="card stack center">
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="row center">
+        <button class="btn c-gray" id="btnNo"><span data-i18n="no"></span></button>
+        <button class="btn c-red" id="btnYes"><span data-i18n="yes"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+</div>
+
+<noscript>Please turn on JavaScript to play Battleship.</noscript>
+<script type="module" src="Battleship/js/main.js"></script>
+</body>
+</html>

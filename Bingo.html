@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Bingo Party</title>
+  <meta name="theme-color" content="#7b5cff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bingo Party">
+  <link rel="manifest" href="Bingo/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="Bingo/assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="Bingo/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="Bingo/css/style.css">
+</head>
+<body class="style-cartoon hand-right">
+<div id="app">
+  <!-- Graphics live here (3D / Voxel / 2D canvas). The menus sit on top. -->
+  <div id="bg-stage" aria-hidden="true"></div>
+
+  <!-- ============ SPLASH / TAP TO START ============ -->
+  <section id="scr-splash" class="screen active">
+    <div class="splash-balls" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+    <h1 class="logo">Bingo <em>Party!</em></h1>
+    <button id="btn-tap" class="btn huge pulse"><span class="ic">👆</span><span data-i18n="tapToStart">Tap to Start</span></button>
+    <p class="tiny muted" id="splash-ver">v1.0</p>
+  </section>
+
+  <!-- ============ MAIN MENU ============ -->
+  <section id="scr-menu" class="screen">
+    <header class="menu-top">
+      <button id="btn-profile" class="profile-chip" aria-label="Profile"><span class="av" id="me-avatar">🐱</span><span id="me-name">Player</span><span class="ic">✏️</span></button>
+      <button id="btn-settings" class="btn round" aria-label="Settings"><span class="ic">⚙️</span></button>
+    </header>
+    <h1 class="logo small">Bingo <em>Party!</em></h1>
+    <div id="rejoin-box" class="card-panel hidden">
+      <span data-i18n="rejoinPrompt">Jump back into room</span> <b id="rejoin-code">----</b>
+      <button id="btn-rejoin" class="btn green"><span class="ic">↩️</span><span data-i18n="rejoin">Rejoin</span></button>
+    </div>
+    <nav class="menu-buttons">
+      <button class="btn big pink" data-go="solo"><span class="ic">🤖</span><span data-i18n="playVsComputer">Play vs Computer</span></button>
+      <button class="btn big blue" data-go="lan"><span class="ic">📡</span><span data-i18n="lanPlay">LAN Play</span></button>
+      <button class="btn big green" id="btn-practice"><span class="ic">🎓</span><span data-i18n="practice">Practice</span></button>
+      <button class="btn big yellow" data-go="howto"><span class="ic">❓</span><span data-i18n="howToPlay">How to Play</span></button>
+    </nav>
+  </section>
+
+  <!-- ============ PROFILE ============ -->
+  <section id="scr-profile" class="screen modal">
+    <div class="panel">
+      <h2><span class="ic">😊</span> <span data-i18n="whoAreYou">Who are you?</span></h2>
+      <div class="name-row">
+        <input id="in-name" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Name">
+        <button id="btn-dice" class="btn round yellow" aria-label="Random name"><span class="ic">🎲</span></button>
+      </div>
+      <h3 data-i18n="pickAvatar">Pick your buddy</h3>
+      <div id="avatar-grid" class="avatar-grid"></div>
+      <h3 data-i18n="pickColor">Pick your color</h3>
+      <div id="color-grid" class="color-grid"></div>
+      <button id="btn-profile-ok" class="btn big green"><span class="ic">✅</span><span data-i18n="done">Done</span></button>
+    </div>
+  </section>
+
+  <!-- ============ SOLO SETUP ============ -->
+  <section id="scr-solo" class="screen">
+    <header class="bar"><button class="btn round" data-back aria-label="Back"><span class="ic">⬅️</span></button><h2><span class="ic">🤖</span> <span data-i18n="playVsComputer">Play vs Computer</span></h2></header>
+    <div class="scroll">
+      <div class="card-panel">
+        <h3><span class="ic">👥</span> <span data-i18n="computerFriends">Computer friends</span></h3>
+        <div class="stepper"><button class="btn round" id="bots-minus">➖</button><b id="bots-n">2</b><button class="btn round" id="bots-plus">➕</button></div>
+        <h3><span class="ic">💪</span> <span data-i18n="difficulty">How tricky?</span></h3>
+        <div class="tiles" id="solo-level"></div>
+      </div>
+      <div class="card-panel" id="solo-rules"></div>
+      <button id="btn-solo-go" class="btn huge green"><span class="ic">▶️</span><span data-i18n="letsPlay">Let's Play!</span></button>
+    </div>
+  </section>
+
+  <!-- ============ LAN ============ -->
+  <section id="scr-lan" class="screen">
+    <header class="bar"><button class="btn round" data-back aria-label="Back"><span class="ic">⬅️</span></button><h2><span class="ic">📡</span> <span data-i18n="lanPlay">LAN Play</span></h2></header>
+    <div class="scroll">
+      <div class="card-panel">
+        <button id="btn-host" class="btn big pink"><span class="ic">🏠</span><span data-i18n="hostRoom">Host a Room</span></button>
+      </div>
+      <div class="card-panel">
+        <h3><span class="ic">🔑</span> <span data-i18n="joinWithCode">Join with a code</span></h3>
+        <div class="code-row">
+          <input id="in-code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" aria-label="Room code">
+          <button id="btn-join" class="btn big blue"><span class="ic">🚪</span><span data-i18n="join">Join</span></button>
+        </div>
+      </div>
+      <div class="card-panel">
+        <h3><span class="ic">🏘️</span> <span data-i18n="roomsHere">Rooms on this network</span></h3>
+        <div id="room-list" class="room-list"><p class="muted" data-i18n="searching">Looking for rooms…</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOBBY ============ -->
+  <section id="scr-lobby" class="screen">
+    <header class="bar"><button class="btn round" id="btn-lobby-leave" aria-label="Leave"><span class="ic">⬅️</span></button><h2><span class="ic">🎪</span> <span data-i18n="lobby">Waiting Room</span></h2></header>
+    <div class="scroll lobby-grid">
+      <div class="card-panel code-panel">
+        <div class="room-code-label" data-i18n="roomCode">Room code</div>
+        <div class="room-code" id="lobby-code">----</div>
+        <canvas id="qr" width="200" height="200" aria-label="QR code"></canvas>
+        <div class="lan-url" id="lobby-url"></div>
+        <p class="tiny warn hidden" id="localhost-warn" data-i18n="localhostWarn">This address says "localhost" — phones can't use it. Open the game using the server's IP address instead (see README).</p>
+      </div>
+      <div class="card-panel">
+        <h3><span class="ic">👥</span> <span data-i18n="players">Players</span> <span id="lobby-count" class="pill">1/8</span></h3>
+        <ul id="lobby-players" class="player-list"></ul>
+        <div id="host-bots" class="host-only">
+          <div class="tiles small" id="bot-level"></div>
+          <button id="btn-addbot" class="btn yellow"><span class="ic">➕🤖</span><span data-i18n="addComputer">Add computer friend</span></button>
+        </div>
+      </div>
+      <div class="card-panel host-only" id="lobby-rules"></div>
+      <div class="card-panel guest-only" id="lobby-rules-view"></div>
+      <div class="card-panel">
+        <h3><span class="ic">🎫</span> <span data-i18n="yourCard">Your card</span></h3>
+        <div id="lobby-card" class="card-grid mini-preview"></div>
+        <button id="btn-newcard" class="btn blue"><span class="ic">🔄</span><span data-i18n="newCard">New card</span></button>
+      </div>
+    </div>
+    <footer class="lobby-foot">
+      <button id="btn-ready" class="btn big guest-only"><span class="ic">✋</span><span data-i18n="imReady">I'm ready!</span></button>
+      <button id="btn-start" class="btn big green host-only"><span class="ic">▶️</span><span data-i18n="startGame">Start game</span></button>
+    </footer>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="scr-game" class="screen game-area">
+    <header class="game-top">
+      <button id="btn-game-menu" class="btn round small" aria-label="Menu"><span class="ic">🏠</span></button>
+      <div class="game-info"><span id="game-room"></span><span id="game-progress" class="pill">0/75</span><span id="game-pattern" class="pill"></span></div>
+      <button id="btn-board" class="btn round small" aria-label="All numbers"><span class="ic">🔢</span></button>
+      <button id="btn-game-settings" class="btn round small" aria-label="Settings"><span class="ic">⚙️</span></button>
+      <button id="btn-pause" class="btn round small" aria-label="Pause"><span class="ic">⏸️</span></button>
+    </header>
+    <div class="game-main">
+      <div class="game-left">
+        <div id="stage" class="stage">
+          <div id="ball-big" class="ball-big hidden" aria-live="polite"><span class="l"></span><span class="n"></span></div>
+          <svg id="next-ring" class="next-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle id="next-ring-fg" cx="20" cy="20" r="16"/></svg>
+          <div id="hint" class="hint hidden"></div>
+        </div>
+        <div id="recent" class="recent" aria-label="Recent numbers"></div>
+        <div id="players-strip" class="players-strip"></div>
+      </div>
+      <div class="game-right">
+        <div class="card-wrap">
+          <div id="card-head" class="card-head"></div>
+          <div id="card" class="card-grid" role="grid" aria-label="Bingo card"></div>
+        </div>
+        <button id="btn-bingo" class="btn bingo-btn"><span>BINGO!</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="scr-results" class="screen">
+    <div class="results-box">
+      <h1 id="res-title" class="res-title">BINGO!</h1>
+      <div id="res-winner" class="res-winner"></div>
+      <div id="res-stars" class="stars"></div>
+      <p id="res-msg" class="res-msg"></p>
+      <div id="res-card" class="card-grid mini-preview"></div>
+      <ul id="res-scores" class="score-list"></ul>
+      <p id="res-wait" class="muted hidden" data-i18n="waitHost">Waiting for the host to start another game…</p>
+      <div class="res-buttons">
+        <button id="btn-again" class="btn big green"><span class="ic">🔁</span><span data-i18n="playAgain">Play Again</span></button>
+        <button id="btn-res-menu" class="btn big"><span class="ic">🏠</span><span data-i18n="menu">Menu</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section id="scr-howto" class="screen">
+    <header class="bar"><button class="btn round" data-back aria-label="Back"><span class="ic">⬅️</span></button><h2><span class="ic">❓</span> <span data-i18n="howToPlay">How to Play</span></h2></header>
+    <div class="howto">
+      <div id="howto-art" class="howto-art"></div>
+      <p id="howto-text" class="howto-text"></p>
+      <div id="howto-dots" class="dots"></div>
+      <div class="howto-nav">
+        <button id="howto-prev" class="btn round" aria-label="Back">⬅️</button>
+        <button id="howto-next" class="btn big green"><span data-i18n="next">Next</span><span class="ic">➡️</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="scr-settings" class="screen">
+    <header class="bar"><button class="btn round" data-back aria-label="Back"><span class="ic">⬅️</span></button><h2><span class="ic">⚙️</span> <span data-i18n="settings">Settings</span></h2></header>
+    <div class="scroll" id="settings-body"></div>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div id="countdown" class="overlay countdown hidden"><span></span></div>
+  <div id="pause-ov" class="overlay hidden">
+    <div class="panel center">
+      <h2><span class="ic">⏸️</span> <span data-i18n="paused">Paused</span></h2>
+      <button id="btn-resume" class="btn big green"><span class="ic">▶️</span><span data-i18n="resume">Keep playing</span></button>
+      <p id="pause-wait" class="muted hidden" data-i18n="hostPaused">The host paused the game.</p>
+    </div>
+  </div>
+  <div id="board-ov" class="overlay hidden">
+    <div class="panel">
+      <h2><span class="ic">🔢</span> <span data-i18n="calledNumbers">Called numbers</span></h2>
+      <div id="board" class="board"></div>
+      <button id="btn-board-close" class="btn big"><span class="ic">✖️</span><span data-i18n="close">Close</span></button>
+    </div>
+  </div>
+  <div id="dialog" class="overlay hidden">
+    <div class="panel center">
+      <div id="dialog-icon" class="dialog-icon">❓</div>
+      <p id="dialog-text"></p>
+      <div class="row">
+        <button id="dialog-yes" class="btn big green"></button>
+        <button id="dialog-no" class="btn big"></button>
+      </div>
+    </div>
+  </div>
+  <div id="conn-banner" class="conn-banner hidden"><span class="spin">🔄</span> <span data-i18n="reconnecting">Reconnecting…</span></div>
+  <div id="toast" class="toast hidden"></div>
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+</div>
+
+<script type="module" src="Bingo/js/main.js"></script>
+<noscript>Please turn on JavaScript to play Bingo Party.</noscript>
+</body>
+</html>

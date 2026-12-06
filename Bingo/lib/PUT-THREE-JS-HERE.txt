@@ -1,0 +1,16 @@
+Put the Three.js library file(s) in THIS folder for the 3D Cartoon and Blocky Voxel styles.
+
+Without them the game still works: it automatically uses the 2D Anime style.
+
+Which files:
+  three.module.js        (always)
+  three.core.js          (only if your Three.js version has it — r171 and newer)
+
+Where to get them (on any computer with internet, then copy to the server):
+  1. Go to https://github.com/mrdoob/three.js/releases and download a release zip
+     (r160 or newer), or run:  npm pack three   and unzip the .tgz
+  2. Open the  build/  folder inside it.
+  3. Copy  build/three.module.js  (and  build/three.core.js  if it exists) into:
+       /var/www/html/Bingo/lib/
+
+The game loads them from your own server only — no internet needed while playing.
