@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tawid! — Hop across the road</title>
+<meta name="theme-color" content="#6cc04a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="Tawid/manifest.webmanifest"><link rel="icon" href="Tawid/assets/icons/icon-512.png"><link rel="apple-touch-icon" href="Tawid/assets/icons/icon-512.png">
+<link rel="stylesheet" href="Tawid/css/style.css?v=1">
+</head><body>
+<canvas id="cv"></canvas>
+<div id="err" class="screen card" hidden><h2>😢 This device can't show 3D</h2><p>Try Chrome or Safari, or a newer phone or tablet.</p></div>
+
+<div id="tap" class="screen center" hidden><div class="logo">Tawid<span>!</span></div><p class="big">Tap to start</p></div>
+
+<div id="menu" class="screen" hidden>
+  <div class="top"><div class="logo small">Tawid<span>!</span></div><div class="pill">🪙 <b id="m-coins">0</b></div></div>
+  <div class="card menu">
+    <img id="m-char" class="hero" alt="">
+    <label class="lbl">Your name</label>
+    <div class="row"><input id="m-name" maxlength="16" placeholder="Type your name" autocomplete="off"><button id="m-gen" class="btn small" title="Random name">🎲</button></div>
+    <button id="b-play" class="btn go">▶ Play</button>
+    <div class="grid3"><button id="b-chars" class="btn">🐥<br>Characters</button><button id="b-scores" class="btn">🏆<br>Scores</button><button id="b-set" class="btn">⚙️<br>Settings</button></div>
+    <p class="dim">Best: <b id="m-best">0</b> · Tap or swipe to hop!</p>
+  </div>
+</div>
+
+<div id="hud" class="screen" hidden>
+  <div class="top"><div><div id="score" class="score">0</div><div id="best-hud" class="dim small-t">BEST 0</div></div><div class="row"><div class="pill">🪙 <b id="coins">0</b></div><button id="b-pause" class="btn small" aria-label="Pause">⏸</button></div></div>
+  <div id="paused" class="center veil" hidden><div class="card"><h2>Paused</h2><p>Tap to keep hopping</p></div></div>
+</div>
+<div id="pad" hidden><button data-m="0,1" class="up">▲</button><button data-m="-1,0" class="lf">◀</button><button data-m="1,0" class="rt">▶</button><button data-m="0,-1" class="dn">▼</button></div>
+
+<div id="over" class="screen center" hidden><div class="card">
+  <h2 id="o-title">Great try!</h2>
+  <div class="stats"><div><small>Score</small><b id="o-score">0</b></div><div><small>Best</small><b id="o-best">0</b></div><div><small>Coins</small><b id="o-coins">+0</b></div></div>
+  <p id="o-new" class="new" hidden>⭐ New personal best! ⭐</p>
+  <div id="o-board"></div>
+  <button id="o-again" class="btn go">↻ Play again</button>
+  <div class="grid2"><button id="o-menu" class="btn">🏠 Menu</button><button id="o-scores" class="btn">🏆 Scores</button></div>
+</div></div>
+
+<div id="shop" class="screen center" hidden><div class="card wide">
+  <div class="head"><button class="btn small" data-back>←</button><h2>Characters</h2><div class="pill">🪙 <b id="s-coins">0</b></div></div>
+  <p class="dim">Collect coins while hopping to unlock new friends!</p>
+  <div id="chars" class="chars"></div>
+</div></div>
+
+<div id="scores" class="screen center" hidden><div class="card wide">
+  <div class="head"><button class="btn small" data-back>←</button><h2>Score board</h2><span></span></div>
+  <div id="sc-body"></div>
+</div></div>
+
+<div id="settings" class="screen center" hidden><div class="card">
+  <div class="head"><button class="btn small" data-back>←</button><h2>Settings</h2><span></span></div>
+  <div class="set"><span>Sound</span><button id="st-sound" class="btn small">🔊 On</button></div>
+  <div class="set"><span>Arrow buttons</span><button id="st-pad" class="btn small">Auto</button></div>
+  <div class="set"><span>Graphics</span><button id="st-q" class="btn small">Pretty</button></div>
+  <p class="dim">Keyboard: arrows or WASD, Space hops forward, P pauses.</p>
+</div></div>
+
+<div id="toast" hidden></div>
+<script type="module" src="Tawid/js/main.js?v=1"></script>
+</body></html>

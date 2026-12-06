@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Marble Race">
+<meta name="theme-color" content="#1b2a6b">
+<title>Marble Race</title>
+<link rel="manifest" href="MarbleRace/manifest.webmanifest">
+<link rel="icon" href="MarbleRace/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="MarbleRace/assets/icons/icon-512.png">
+<link rel="stylesheet" href="MarbleRace/css/style.css">
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+
+<!-- ============ Splash ============ -->
+<div id="splash">
+  <div class="marbleIcon"></div>
+  <h1 class="logo">Marble Race</h1>
+  <button class="bigBtn" id="splashBtn">▶ <span data-t="tapStart">Tap to Start</span></button>
+  <div id="splashMsg" data-t="loading">Loading…</div>
+</div>
+
+<!-- ============ Main menu ============ -->
+<div id="menu" class="screen">
+  <h1 class="logo small">Marble Race</h1>
+  <div class="menuGrid">
+    <button class="mbtn c1" id="mSolo"><span class="ic">🎱</span><span data-t="solo">Play vs Computer</span></button>
+    <button class="mbtn c2" id="mLan"><span class="ic">📡</span><span data-t="lan">LAN Play</span></button>
+    <button class="mbtn c3" id="mBuild"><span class="ic">🛠️</span><span data-t="build">Track Builder</span></button>
+    <button class="mbtn c4" id="mBoard"><span class="ic">🏆</span><span data-t="board">Leaderboard</span></button>
+    <button class="mbtn c5" id="mHow"><span class="ic">❓</span><span data-t="how">How to Play</span></button>
+    <button class="mbtn c6" id="mSettings"><span class="ic">⚙️</span><span data-t="settings">Settings</span></button>
+  </div>
+</div>
+
+<!-- ============ Marble picker (moved into whichever screen needs it) ============ -->
+<div id="picker" class="pickerBox">
+  <div class="pickHead"><span class="label" data-t="yourMarble">Your marble</span>
+    <span id="nameBox"><span id="myName">Zippy Comet</span><button class="round" id="nameDice" aria-label="New name">🎲</button></span></div>
+  <div class="label" data-t="color">Color</div>
+  <div class="row" id="colors"></div>
+  <div class="label" data-t="design">Design</div>
+  <div class="row" id="designs"></div>
+</div>
+
+<!-- ============ Race setup (solo) / room settings (LAN host) ============ -->
+<div id="setup" class="panel glass">
+  <div class="phead"><button class="round" id="setupBack" aria-label="Back">⬅</button><h2 id="setupTitle" data-t="chooseTrack">Choose a track</h2><span></span></div>
+  <div class="pscroll">
+    <div class="row scrollX" id="trackCards"></div>
+    <div class="label" data-t="width">Track width</div>
+    <div class="row" id="widthChips"></div>
+    <div class="line">
+      <div><div class="label" id="racersLabel" data-t="racers">Racers</div>
+        <div class="stepper"><button id="racersMinus">−</button><b id="racersVal">8</b><button id="racersPlus">+</button></div></div>
+      <div id="maxRow" style="display:none"><div class="label" data-t="maxPlayers">Max players</div>
+        <div class="stepper"><button id="maxMinus">−</button><b id="maxVal">16</b><button id="maxPlus">+</button></div></div>
+    </div>
+    <div class="label" data-t="level">Computer level</div>
+    <div class="row" id="levelChips"></div>
+    <div id="setupPickerSlot"></div>
+  </div>
+  <div class="pfoot"><button class="bigBtn" id="setupGo">🏁 <span data-t="race">RACE!</span></button></div>
+</div>
+
+<!-- ============ LAN ============ -->
+<div id="lan" class="screen">
+  <div class="phead"><button class="round" id="lanBack" aria-label="Back">⬅</button><h2>📡 <span data-t="lan">LAN Play</span></h2><span></span></div>
+  <div class="lanBody">
+    <div class="glass card">
+      <div id="lanPickerSlot"></div>
+    </div>
+    <div class="glass card">
+      <div class="label" data-t="joinCode">Room code</div>
+      <div class="joinRow"><input id="joinCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" inputmode="text">
+        <button class="bigBtn sm" id="joinBtn" data-t="join">Join</button></div>
+      <div class="label" data-t="roomsHere">Rooms on this network</div>
+      <div id="roomList" class="list"></div>
+      <div class="btns"><button class="bigBtn green" id="createBtn">➕ <span data-t="create">Create Room</span></button>
+        <button class="btn2" id="hostPhoneBtn" style="display:none">📱 <span data-t="hostPhone">Host on this phone</span></button></div>
+      <div id="lanStatus" class="dim"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Lobby ============ -->
+<div id="lobby" class="panel glass">
+  <div class="phead"><button class="round" id="lobbyLeave" aria-label="Leave">✖</button><h2><span data-t="roomCode">Room code</span>: <b id="lobbyCode" class="code">----</b></h2><span></span></div>
+  <div class="pscroll">
+    <div class="lobbyTop">
+      <canvas id="qr" width="160" height="160"></canvas>
+      <div><div class="dim" data-t="scanJoin">Scan to join, or type the code</div><div id="lobbyUrl" class="url"></div><div id="lobbySettings" class="dim"></div>
+        <button class="btn2 sm" id="lobbyEdit" style="display:none">⚙️ <span data-t="settings">Settings</span></button></div>
+    </div>
+    <div class="label"><span data-t="players">Players</span> <span id="lobbyCount"></span></div>
+    <div id="lobbyPlayers" class="list"></div>
+    <div id="lobbyPickerSlot"></div>
+  </div>
+  <div class="pfoot">
+    <button class="btn2" id="readyBtn" data-t="readyQ">Ready</button>
+    <button class="bigBtn" id="startBtn">🏁 <span data-t="start">Start Race</span></button>
+    <div id="waitHost" class="dim" data-t="waitHost">Waiting for the host to start…</div>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<div id="hud">
+  <div id="rank" class="glass"></div>
+  <div id="tools">
+    <button class="tb glass" id="camBtn">🎥 <small id="camLbl">My marble</small></button>
+    <button class="tb glass" id="topBtn" aria-label="Top view">🗺️</button>
+    <button class="tb glass" id="spdBtn">⏩ <small id="spdLbl">1×</small></button>
+    <button class="tb glass" id="namesBtn" aria-label="Names">🏷️</button>
+    <button class="tb glass" id="sndBtn" aria-label="Sound">🔊</button>
+    <button class="tb glass" id="fsBtn" aria-label="Full screen" style="display:none">⛶</button>
+    <button class="tb glass" id="pauseBtn" aria-label="Menu">⏸</button>
+  </div>
+  <div id="myPos" class="glass"><span class="dot" id="myDot"></span><span><span id="myPlace">–</span><small id="myState">Get ready!</small></span></div>
+  <div id="count"></div>
+  <div id="netState" class="glass"></div>
+  <div id="fps"></div>
+</div>
+
+<!-- ============ Pause ============ -->
+<div id="pause" class="modal"><div class="glass mbox">
+  <h2 data-t="paused">Paused</h2>
+  <div class="btns col"><button class="bigBtn" id="resumeBtn" data-t="resume">Resume</button>
+    <button class="btn2" id="restartBtn" data-t="restart">Restart</button>
+    <button class="btn2" id="quitBtn" data-t="quit">Quit</button></div>
+</div></div>
+
+<!-- ============ Results ============ -->
+<div id="results" class="modal"><div class="glass mbox">
+  <h2 id="resTitle">🏆</h2><div id="resSub" class="dim"></div>
+  <div class="list" id="resList"></div>
+  <div class="btns"><button class="bigBtn" id="againBtn">🔁 <span data-t="again">Race Again</span></button>
+    <button class="btn2" id="changeBtn">🎨 <span data-t="change">Change Marble</span></button>
+    <button class="btn2" id="resMenuBtn">🏠 <span data-t="menu">Menu</span></button></div>
+</div></div>
+
+<!-- ============ Leaderboard ============ -->
+<div id="board" class="screen">
+  <div class="phead"><button class="round" id="boardBack" aria-label="Back">⬅</button><h2>🏆 <span data-t="bestTimes">Fastest finishes</span></h2><span></span></div>
+  <div class="glass card wide">
+    <div class="row" id="boardTracks"></div>
+    <div class="row" id="boardWidths"></div>
+    <div class="row"><button class="chip on" id="tabToday" data-t="today">Today</button><button class="chip" id="tabAll" data-t="allTime">All time</button></div>
+    <div id="boardList" class="list"></div>
+  </div>
+</div>
+
+<!-- ============ Settings ============ -->
+<div id="settingsScr" class="screen">
+  <div class="phead"><button class="round" id="setBack" aria-label="Back">⬅</button><h2>⚙️ <span data-t="settings">Settings</span></h2><span></span></div>
+  <div class="glass card wide">
+    <div class="label" data-t="style">Graphics style</div><div class="row" id="styleChips"></div>
+    <div class="label" data-t="quality">Quality</div><div class="row" id="qualityChips"></div>
+    <div class="line"><label class="slider">🔊 <span data-t="sound">Sound</span><input type="range" id="volSound" min="0" max="1" step="0.05"></label>
+      <label class="slider">🎵 <span data-t="music">Music</span><input type="range" id="volMusic" min="0" max="1" step="0.05"></label></div>
+    <div class="label" data-t="language">Language</div><div class="row" id="langChips"><button class="chip" data-v="en">🇬🇧 English</button><button class="chip" data-v="fil">🇵🇭 Filipino</button></div>
+    <div class="label" data-t="hand">Buttons</div><div class="row" id="handChips"><button class="chip" data-v="right" data-t="rightHand">Right-handed</button><button class="chip" data-v="left" data-t="leftHand">Left-handed</button></div>
+    <div class="label" data-t="names">Names on marbles</div><div class="row" id="namesChips"><button class="chip" data-v="1">🏷️ ON</button><button class="chip" data-v="0">OFF</button></div>
+    <div class="label" data-t="reminder">Break reminder (parents)</div><div class="row" id="remChips"></div>
+    <details><summary data-t="advanced">Advanced</summary>
+      <div class="label" data-t="serverAddr">Server address (only for the app)</div>
+      <div class="joinRow"><input id="serverAddr" placeholder="192.168.1.10" autocomplete="off"><button class="btn2 sm" id="serverSave" data-t="save">Save</button></div>
+    </details>
+  </div>
+</div>
+
+<!-- ============ How to play ============ -->
+<div id="howScr" class="modal"><div class="glass mbox">
+  <div id="howIcon" class="howIcon">🎱</div>
+  <p id="howText"></p>
+  <div class="dots" id="howDots"></div>
+  <div class="btns"><button class="bigBtn" id="howNext" data-t="next">Next</button></div>
+</div></div>
+
+<!-- ============ Track builder ============ -->
+<div id="editor">
+  <div class="edTop glass">
+    <button class="round" id="edClose" aria-label="Back">⬅</button>
+    <input id="edName" maxlength="24" aria-label="Track name"><button class="round" id="edNameDice">🎲</button>
+    <div class="row" id="edThemes"></div>
+    <span id="edInfo" class="dim"></span>
+  </div>
+  <div class="edBottom glass">
+    <div class="edStripRow">
+      <div id="edStrip" class="scrollX"></div>
+    </div>
+    <div class="edTools">
+      <span id="edSelHint" class="dim"></span>
+      <button class="tb" id="edLeft">◀</button><button class="tb" id="edRight">▶</button><button class="tb" id="edDel">🗑</button><button class="tb" id="edUndo">↩</button><button class="tb" id="edClear">🧹</button>
+    </div>
+    <div id="edPieces" class="pieces"></div>
+    <div class="btns"><button class="bigBtn" id="edTest">🏁 <span data-t="test">Test Race</span></button>
+      <button class="btn2" id="edSave">💾 <span data-t="save">Save</span></button>
+      <button class="btn2" id="edShare">📤 <span data-t="share">Share</span></button>
+      <button class="btn2" id="edMine">📂 <span data-t="open">Open</span></button></div>
+  </div>
+</div>
+<div id="myTracks" class="modal"><div class="glass mbox"><div id="myTracksList" class="list"></div><div class="btns"><button class="btn2" id="myTracksClose" data-t="close">Close</button></div></div></div>
+
+<!-- ============ Break reminder ============ -->
+<div id="breakModal" class="modal"><div class="glass mbox"><h2 data-t="breakTitle">Time for a break!</h2><p id="breakText"></p><div class="btns"><button class="bigBtn" id="breakOk" data-t="ok">OK</button></div></div></div>
+
+<div id="toast" class="glass"></div>
+<script type="module" src="MarbleRace/js/main.js"></script>
+</body>
+</html>

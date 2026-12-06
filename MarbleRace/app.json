@@ -1,0 +1,18 @@
+{
+  "appName": "Marble Race",
+  "storeName": "Marble Race: Whirlpool Run",
+  "packageId": "com.yowie.marblerace",
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "entry": "MarbleRace.html",
+  "folder": "MarbleRace",
+  "orientation": "sensor",
+  "themeColor": "#1b2a6b",
+  "splashColor": "#1b2a6b",
+  "icons": { "512": "MarbleRace/assets/icons/icon-512.png", "1024": "MarbleRace/assets/icons/icon-1024.png" },
+  "permissions": ["INTERNET", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "WAKE_LOCK"],
+  "hostPhoneServer": { "enabled": true, "port": 8080, "bridge": "window.AppHostBridge", "callback": "mrHostRequest" },
+  "families": true,
+  "ads": false,
+  "tracking": false
+}

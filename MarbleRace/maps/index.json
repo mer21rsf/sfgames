@@ -1,0 +1,8 @@
+{
+  "maps": [
+    { "id": "map01", "name": "Rainbow Whirlpool", "file": "map01.js", "color": "#ff5cc8", "icon": "🌈" },
+    { "id": "map02", "name": "Jungle Falls", "file": "map02.js", "color": "#2e9e4f", "icon": "🌴" },
+    { "id": "map03", "name": "Ice Mountain Spiral", "file": "map03.js", "color": "#4aa3ff", "icon": "❄️" },
+    { "id": "map04", "name": "Candy Factory", "file": "map04.js", "color": "#a66bff", "icon": "🍭" }
+  ]
+}
